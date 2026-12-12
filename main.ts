@@ -1,3 +1,2 @@
-import y from'fs'
-let[f]=y.globSync('/input/*')
-y.writeFileSync(`/output/${f.slice(7,-2)}out`,`${y.readFileSync(f)}`.replace(/.*\n/,'').replace(/(.)\1*/g,m=>m.length+m[0]))
+y=require('fs')
+y.writeFileSync('/output'+(f=''+y.globSync('/input/*')).slice(6,-2)+'out',(''+y.readFileSync(f)).replace(/^.*\n|(.)\1*/g,(e,c)=>c?e.length+c:''))
